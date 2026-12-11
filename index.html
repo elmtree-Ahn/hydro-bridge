@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>주사기와 유압 다리 | 어게인 실험과학 수학학원</title>
+<meta name="description" content="공기와 물, 무엇이 주사기의 힘을 더 잘 전할까? 주사기를 밀어 보고, 공기 방울과 내 다리 들기로 유압 장치를 복습해요.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='11' width='18' height='10' rx='2' fill='none' stroke='%2324407e' stroke-width='3'/%3E%3Cpath d='M22 16h7M1 16h3M1 10v12' stroke='%2324407e' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky:#e8f4fd; --sky2:#bfe0f8; --blue:#3a9ae0; --blue-d:#2476b8; --line:#d3e7f5;
+  --warm:#ff8a3d; --warm-d:#c9530f; --warm-s:#fff0e3;
+  --navy:#24407e; --navy-d:#172c5c;
+  --ruby:#d81e4a; --ruby-d:#a3102f; --ink:#33414f; --sub:#566575;
+  --good:#1a7a4c; --good-s:#e3f6ec; --bad:#c8283a; --bad-s:#ffe9ec;
+  --wood:#dcab6b; --wood-d:#8a5a2b; --steel:#8b98a6; --water:#cfe8fb;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;font-weight:500;background:#fff}
+body{min-height:100vh;display:flex;flex-direction:column;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation}
+header,nav,.bbtn,.chip,.say,.card h2,.quiz,footer,.toast,.pill,.rng,.core,.rec,.bar,svg text{font-family:"Jua","Noto Sans KR",sans-serif}
+:focus-visible{outline:4px solid var(--warm);outline-offset:2px}
+
+.bbtn{font-size:22px;min-height:60px;min-width:140px;padding:8px 26px;color:#fff;background:var(--navy);border-radius:999px;
+  box-shadow:inset 0 -6px 0 rgba(0,0,0,.15),0 5px 0 var(--navy-d);word-break:keep-all;line-height:1.2}
+.bbtn:active{transform:translateY(3px)}
+
+header{position:sticky;top:0;z-index:30;background:#fff;box-shadow:0 3px 0 var(--line);padding:8px 16px}
+.head-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.titles{flex:1;min-width:0}
+.brand{font-size:16px;color:var(--sub)}
+h1{margin:0;font-weight:400;font-size:clamp(22px,3.1vw,30px);color:var(--navy);line-height:1.18;word-break:keep-all}
+h1 small{font-size:.66em;color:var(--warm-d);margin-left:8px;display:inline-block}
+.share{min-width:0;font-size:18px;min-height:50px;padding:6px 20px;flex:none;display:flex;align-items:center;gap:6px}
+.share svg{width:20px;height:20px;flex:none}
+
+nav{max-width:1100px;width:100%;margin:10px auto 0;padding:0 16px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tab{min-height:54px;border-radius:18px;background:var(--sky);font-size:clamp(17px,2vw,22px);line-height:1.15;padding:4px;
+  border:3px solid transparent;word-break:keep-all;text-align:center;color:var(--navy)}
+.tab.on{background:var(--warm-s);border-color:var(--warm);color:var(--warm-d)}
+
+main{flex:1;max-width:1100px;width:100%;margin:0 auto;padding:10px 16px 16px}
+.panel{display:none}
+.panel.on{display:block}
+.card{background:var(--sky);border-radius:24px;padding:14px;margin-bottom:14px}
+.card h2{margin:2px 0 8px;font-weight:400;text-align:center;color:var(--navy);font-size:clamp(22px,2.8vw,30px);line-height:1.25;word-break:keep-all}
+.white-box{background:#fff;border-radius:18px;box-shadow:0 0 0 3px var(--line);padding:10px}
+.white-box svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+.say{min-height:2.9em;margin:12px 4px 10px;text-align:center;font-size:clamp(19px,2.3vw,25px);line-height:1.45;word-break:keep-all}
+.say b{font-weight:400;color:var(--warm-d)}
+.say.good b{color:var(--good)}
+.say.bad b{color:var(--bad)}
+.say small{display:block;font-family:"Noto Sans KR",sans-serif;font-size:.78em;color:var(--sub);margin-top:2px}
+.note{margin:0;background:#fff;border-radius:16px;padding:10px 14px;font-size:clamp(15px,1.8vw,18px);line-height:1.6;word-break:keep-all}
+.note b{color:var(--navy)}
+.note p{margin:0}
+.note p+p{margin-top:4px}
+.row{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap}
+.core{margin:12px 0 0;background:var(--good-s);box-shadow:0 0 0 3px #a9dcc1;border-radius:16px;padding:12px 14px;text-align:center;color:var(--good);font-size:clamp(20px,2.5vw,26px);line-height:1.45;word-break:keep-all}
+.core span{display:block;font-size:.75em;color:var(--sub)}
+
+/* 고르기 단추 */
+.chips{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.chips>span{font-family:"Jua",sans-serif;color:var(--sub);font-size:clamp(17px,2vw,20px)}
+.chip{min-height:48px;padding:4px 18px;border-radius:999px;background:#fff;box-shadow:0 0 0 3px var(--line);color:var(--navy);font-size:clamp(18px,2.2vw,21px);word-break:keep-all}
+.chip[aria-pressed="true"]{background:var(--warm-s);box-shadow:0 0 0 3px var(--warm);color:var(--warm-d)}
+.chip.hold[aria-pressed="true"]{background:var(--warm);color:#fff;box-shadow:0 0 0 3px var(--warm-d)}
+.chips i{width:3px;height:30px;background:var(--line);border-radius:2px}
+
+.pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.pill{font-size:clamp(17px,2vw,20px);padding:4px 14px;border-radius:999px;background:var(--sky);color:var(--navy)}
+.pill b{font-weight:400;color:var(--warm-d)}
+.pill.stop{background:var(--bad-s);color:var(--bad)}
+.rng{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:8px 12px;margin-top:12px;
+  box-shadow:0 0 0 3px var(--line);font-size:clamp(17px,2.1vw,21px);line-height:1.2;color:var(--navy)}
+.rng input{width:100%;height:44px;accent-color:var(--warm-d);margin:0;touch-action:pan-y}
+.rng output{min-width:3.4em;text-align:right;color:var(--warm-d)}
+.rng small{display:block;font-size:.72em;color:var(--sub)}
+
+/* 기록 표 */
+.rec{width:100%;max-width:480px;margin:12px auto 0;border-collapse:separate;border-spacing:0;background:#fff;border-radius:14px;overflow:hidden;
+  box-shadow:0 0 0 3px var(--line);font-size:clamp(16px,2vw,19px);text-align:center}
+.rec th{background:var(--navy);color:#fff;font-weight:400;padding:6px 4px;word-break:keep-all;line-height:1.25}
+.rec td{padding:5px 4px;border-top:2px solid var(--line);word-break:keep-all}
+.rec td.empty{color:var(--sub)}
+
+/* 막대 그래프 */
+.bars{display:grid;gap:10px;margin:12px auto 0;max-width:560px}
+.bar{display:grid;grid-template-columns:7.2em 1fr 4.4em;align-items:center;gap:8px;font-size:clamp(16px,2vw,20px);line-height:1.2;word-break:keep-all}
+.bar>b{font-weight:400;text-align:right;color:var(--navy)}
+.track{height:24px;background:#fff;border-radius:12px;box-shadow:0 0 0 3px var(--line);overflow:hidden}
+.fill{height:100%;width:0;border-radius:12px}
+.fill.p{background:var(--blue)}
+.fill.w{background:var(--warm)}
+.bars .cap{text-align:center;color:var(--sub);font-family:"Jua",sans-serif;font-size:clamp(15px,1.9vw,18px)}
+
+.card h2,.say,.core,.q,.fb{text-wrap:balance}
+
+/* 그림 */
+.grab{touch-action:none;cursor:grab}
+.grab:active{cursor:grabbing}
+.draw{pointer-events:none}
+.lab{font-size:16px;fill:var(--navy);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.lab.s{font-size:13px;fill:var(--sub);stroke-width:3px}
+.lab.big{font-size:24px}
+.lab.w{fill:var(--warm-d)}
+
+/* OX */
+.quiz{max-width:880px;margin:0 auto;text-align:center}
+.score{font-size:24px;color:var(--sub)}
+.score b{font-weight:400;color:var(--warm-d);font-size:1.3em}
+.q{background:var(--sky);border-radius:28px;padding:24px 20px;margin:10px 0;font-size:clamp(24px,3.4vw,34px);line-height:1.38;word-break:keep-all;min-height:130px;display:grid;place-items:center}
+.ox{display:flex;gap:20px;justify-content:center}
+.ox button{width:min(42%,220px);aspect-ratio:1.45;border-radius:32px;font-size:clamp(70px,12vw,100px);line-height:1;color:#fff;font-family:system-ui,sans-serif;font-weight:800}
+.ox .o{background:var(--blue);box-shadow:0 8px 0 var(--blue-d)}
+.ox .x{background:var(--ruby);box-shadow:0 8px 0 var(--ruby-d)}
+.ox button:active{transform:translateY(4px)}
+.ox button:disabled{opacity:.4}
+.fb{min-height:66px;margin:16px 0 8px;font-size:clamp(20px,2.8vw,27px);line-height:1.4;word-break:keep-all}
+.fb.good{color:var(--good)}.fb.bad{color:var(--bad)}
+
+footer{background:var(--sky);padding:14px;text-align:center;font-size:17px;color:var(--navy);line-height:1.6;word-break:keep-all}
+footer span{white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:20px;padding:12px 26px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:99;white-space:nowrap}
+.toast.on{opacity:1}
+.conf{position:fixed;top:-20px;width:14px;height:14px;z-index:98;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+@media (max-width:760px){
+  header{padding:6px 10px}
+  .head-in{gap:6px}
+  .brand{font-size:13px}
+  h1 small{display:block;margin:0;font-size:16px}
+  .share.bbtn{font-size:15px;min-height:44px;min-width:0;padding:4px 12px;gap:4px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.15),0 3px 0 var(--navy-d)}
+  .share svg{width:16px;height:16px}
+  nav{margin-top:8px;padding:0 10px;gap:6px}
+  .tab{min-height:48px;border-radius:14px;font-size:clamp(14px,4.2vw,17px);padding:4px 0}
+  main{padding:8px 10px 12px}
+  .card{padding:12px 8px;border-radius:20px}
+  .white-box{padding:6px}
+  .bbtn{font-size:20px;min-height:54px;min-width:120px;padding:6px 18px}
+  .chip{padding:4px 14px}
+  .say{min-height:4.35em}
+  .rng{gap:8px;padding:6px 10px}
+  .bar{grid-template-columns:6.4em 1fr 3.9em;gap:6px}
+  footer{font-size:16px;padding:14px 6px}
+}
+</style>
+</head>
+<body>
+<header><div class="head-in">
+  <div class="titles"><div class="brand">어게인 실험과학 수학학원</div><h1>주사기와 유압 다리 <small>공기와 물, 무엇이 주사기의 힘을 더 잘 전할까?</small></h1></div>
+  <button class="bbtn share" id="share">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+    <span>공유하기</span>
+  </button>
+</div></header>
+
+<nav>
+  <button class="tab" data-t="0">공기와 물</button>
+  <button class="tab" data-t="1">공기 방울</button>
+  <button class="tab" data-t="2">내 다리 들기</button>
+  <button class="tab" data-t="3">OX 퀴즈</button>
+</nav>
+
+<main>
+<!-- ① 공기와 물 -->
+<section class="panel" id="p0">
+  <div class="card">
+    <h2>A를 밀면 B는 어떻게 될까?</h2>
+    <div class="chips">
+      <span>속 :</span><button class="chip" data-f="air">공기</button><button class="chip" data-f="water">물</button>
+      <i aria-hidden="true"></i><button class="chip hold" id="hold" aria-pressed="false">B 꽉 잡기</button>
+    </div>
+    <div class="white-box">
+      <svg id="sSvg" viewBox="-16 0 458 172" role="img" aria-label="튜브로 이은 주사기 A와 B. A의 손잡이를 밀면 B의 피스톤이 움직여요">
+        <g class="draw" id="sDraw"></g>
+        <circle class="grab" id="sGrab" r="28" cy="70" fill="transparent"/>
+      </svg>
+      <div class="pills"><span class="pill" id="aV"></span><span class="pill" id="bV"></span><span class="pill" id="pV"></span></div>
+    </div>
+    <label class="rng"><span>A 밀기</span><input type="range" id="aR" min="0" max="10" step="0.1" value="10" dir="rtl"><output id="aO"></output></label>
+    <p class="say" id="sSay" aria-live="polite"></p>
+    <table class="rec"><thead><tr><th>주사기 속</th><th>A를 밀 때 B는</th><th>B를 잡고 밀 때 A 눈금</th></tr></thead><tbody id="sRec"></tbody></table>
+    <p class="core" id="sCore" hidden><span>핵심</span>물은 눌러도 부피가 거의 줄지 않아서, 물을 가득 채운 주사기 한쪽을 밀면 그 힘이 관을 따라 반대쪽으로 전해진다</p>
+  </div>
+  <div class="note">
+    <p><b>피스톤</b> : 주사기 통 안에서 앞뒤로 움직이며, 통 속의 공기나 물을 밀어내는 부분</p>
+    <p><b>압력</b> : 같은 넓이를 누르는 힘의 크기. 주사기 끝을 막고 피스톤을 밀면 통 속의 압력이 커져요.</p>
+    <p>눈금은 검은 고무의 앞쪽 끝으로 읽어요. 알갱이는 크기가 그대로이고, 알갱이 사이만 좁아져요. 그림 속 숫자는 어림한 값이에요.</p>
+  </div>
+</section>
+
+<!-- ② 공기 방울 -->
+<section class="panel" id="p1">
+  <div class="card">
+    <h2>튜브에 공기 방울이 있으면?</h2>
+    <div class="chips"><span>공기 방울 :</span><button class="chip" data-n="0">0개</button><button class="chip" data-n="1">1개</button><button class="chip" data-n="3">3개</button></div>
+    <div class="white-box">
+      <svg id="bSvg" viewBox="0 0 484 488" role="img" aria-label="옆에서 본 내 다리. 물을 채운 튜브에 공기 방울이 있어요">
+        <g class="draw" id="bDraw"></g>
+        <circle class="grab" id="bGrab" r="30" cx="446" fill="transparent"/>
+      </svg>
+      <div class="pills"><span class="pill" id="bPush"></span><span class="pill" id="bTip"></span><span class="pill stop" id="bStop" hidden>더 안 들어가면 멈춰요!</span></div>
+    </div>
+    <label class="rng"><span>손 주사기 눈금</span><input type="range" id="bR" min="0" max="15" step="0.1" value="15" dir="rtl"><output id="bO"></output></label>
+    <p class="say" id="bSay" aria-live="polite"></p>
+    <table class="rec"><thead><tr><th>공기 방울</th><th>상판이 움직이기 시작</th><th>끝까지 밀었을 때 상판 끝</th></tr></thead><tbody id="bRec"></tbody></table>
+    <p class="core" id="bCore" hidden><span>튜브 속에 공기 방울이 있으면</span>방울이 먼저 눌려 줄어들어서, 상판이 늦게, 덜 올라가요</p>
+  </div>
+  <div class="note">
+    <p>상판이 늦게 올라가면 <b>공기 방울을 빼요</b>. 손 주사기를 물컵 속에서 빼고, 물을 다시 빨아 끝을 위로 들어 톡톡 쳐 공기를 빼요. 튜브 끝은 물컵 속에서 꽂아요.</p>
+    <p>그림 속 방울 크기와 숫자는 어림한 값이에요.</p>
+  </div>
+</section>
+
+<!-- ③ 내 다리 들기 -->
+<section class="panel" id="p2">
+  <div class="card">
+    <h2>손 주사기를 조금 밀면 상판은?</h2>
+    <div class="white-box">
+      <svg id="hSvg" viewBox="0 0 484 488" role="img" aria-label="옆에서 본 내 다리. 바닥판, 회전축, 상판, ㅅ자 받침, 받침 주사기, 밀판, 손 주사기가 있어요">
+        <g class="draw" id="hDraw"></g>
+        <circle class="grab" id="hGrab" r="30" cx="446" fill="transparent"/>
+      </svg>
+      <div class="bars">
+        <div class="cap">움직인 길이 (같은 자로 재요)</div>
+        <div class="bar"><span>받침 피스톤이 나온 길이</span><div class="track"><div class="fill p" id="hPf"></div></div><b id="hPv"></b></div>
+        <div class="bar"><span>상판 끝이 움직인 길이</span><div class="track"><div class="fill w" id="hTf"></div></div><b id="hTv"></b></div>
+      </div>
+      <div class="pills"><span class="pill" id="hPush"></span><span class="pill stop" id="hStop" hidden>더 안 들어가면 멈춰요!</span></div>
+    </div>
+    <label class="rng"><span>손 주사기 눈금</span><input type="range" id="hR" min="0" max="15" step="0.1" value="15" dir="rtl"><output id="hO"></output></label>
+    <p class="say" id="hSay" aria-live="polite"></p>
+    <p class="core" id="hCore" hidden><span>핵심</span>튜브 속 물이 손의 힘을 다리 밑까지 전하고, 받침 주사기가 회전축 가까이를 밀어 상판이 크게 열린다</p>
+  </div>
+  <div class="note">
+    <p><b>유압 장치</b> : 관 속에 가득 채운 액체로 힘을 전해, 떨어진 곳의 물체를 움직이는 장치</p>
+    <p>두 주사기는 크기가 같아서, 손이 민 물만큼 받침 피스톤이 나와요. 1mL를 밀면 약 0.32cm 나와요.</p>
+    <p>받침 주사기는 회전축에서 약 6cm 떨어진 밀판을 밀어요. 회전축 가까이를 밀면 힘은 더 들지만, 조금만 밀어도 회전축에서 먼 상판 끝(약 28cm)이 크게 움직여요.</p>
+    <p>상판을 드는 힘은 내 손에서 나오고, 튜브 속 물은 그 힘을 다리 밑까지 옮겨 줘요. 숫자는 어림한 값이에요.</p>
+  </div>
+</section>
+
+<!-- ④ OX -->
+<section class="panel" id="p3">
+  <div class="quiz">
+    <div class="score"><span id="qn">1</span> / <span id="qt"></span> · 맞힌 수 <b id="sc">0</b></div>
+    <div class="q" id="q"></div>
+    <div class="ox" id="ox"><button class="o" data-a="O" aria-label="O">O</button><button class="x" data-a="X" aria-label="X">X</button></div>
+    <div class="fb" id="qfb" aria-live="polite"></div>
+    <div class="row"><button class="bbtn" id="qnext" hidden>다음 문제</button></div>
+  </div>
+</section>
+</main>
+
+<footer><span>어게인 실험과학 수학학원</span> · <span>교육문의 010.2976.5774</span></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const ease=k=>1-(1-k)**3;
+const r1=v=>Math.round(v*10)/10;                       // 소수 첫째 자리까지
+const frac=v=>v-Math.floor(v);
+
+/* ---------- 탭 · 공유하기 · 색종이 ---------- */
+function showTab(t){
+  $$('.tab').forEach((b,j)=>{ b.classList.toggle('on',j===t); b.setAttribute('aria-current',j===t); });
+  $$('.panel').forEach((p,j)=>p.classList.toggle('on',j===t));
+}
+$$('.tab').forEach(b=>b.onclick=()=>showTab(+b.dataset.t));
+function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove('on'),1800); }
+$('#share').onclick=async()=>{
+  const url=location.href.split('#')[0];
+  if(navigator.share){ try{ await navigator.share({title:'주사기와 유압 다리',text:'어게인 실험과학 수학학원 · 공기와 물, 무엇이 주사기의 힘을 더 잘 전할까?',url}); return; }catch(e){ if(e.name==='AbortError') return; } }
+  try{ await navigator.clipboard.writeText(url); }
+  catch(e){ const t=document.createElement('textarea'); t.value=url; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+  toast('주소가 복사됐어요');
+};
+function confetti(){
+  if(calm.matches) return;
+  const cols=['#3a9ae0','#ff8a3d','#24407e','#ffd23f','#2a9d5c'];
+  for(let i=0;i<70;i++){ const d=document.createElement('div'); d.className='conf';
+    d.style.cssText=`left:${Math.random()*100}vw;background:${cols[i%5]};border-radius:${i%2?'50%':'3px'};animation-duration:${1.4+Math.random()*1.6}s;animation-delay:${Math.random()*.4}s`;
+    document.body.appendChild(d); setTimeout(()=>d.remove(),3600); }
+}
+function say(el,html,kind=''){ if(el.dataset.h===html) return; el.dataset.h=html; el.className='say '+kind; el.innerHTML=html; }
+function tween(ms,step,done=()=>{}){
+  if(calm.matches){ step(1); done(); return ()=>{}; }
+  let id; const t0=performance.now(), f=t=>{ const k=clamp((t-t0)/ms,0,1); step(k); if(k<1) id=requestAnimationFrame(f); else done(); };
+  id=requestAnimationFrame(f); return ()=>cancelAnimationFrame(id);
+}
+
+/* ---------- 그림 공통 (점 = [x, y]) ---------- */
+const line=(p,q,c,w,extra='')=>`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${extra}/>`;
+const stick=(p,q,w=12)=>line(p,q,'var(--wood-d)',w+3)+line(p,q,'var(--wood)',w);
+const box=(a,b,y,h,attrs)=>`<rect x="${Math.min(a,b)}" y="${y}" width="${Math.abs(b-a)}" height="${h}" ${attrs}/>`;
+const add=(p,v,k=1)=>[p[0]+v[0]*k,p[1]+v[1]*k];
+const arrowHead=(tip,v,c,s=12)=>{ const n=[-v[1],v[0]], b=add(tip,v,-s); return `<path d="M${tip}L${add(b,n,s*.6)}L${add(b,n,-s*.6)}z" fill="${c}"/>`; };
+const GLASS='fill="#fff" fill-opacity=".88" stroke="#7d8d9c" stroke-width="2"';
+// 손가락 · 마우스로 끌기. 끄는 동안 화면이 같이 움직이지 않게 한다
+function draggable(el,svg,{start,move,end}){
+  const at=e=>{ const c=svg.createSVGPoint(); c.x=e.clientX; c.y=e.clientY; const p=c.matrixTransform(svg.getScreenCTM().inverse()); return [p.x,p.y]; };
+  el.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
+  el.addEventListener('pointerdown',e=>{ e.preventDefault(); el.setPointerCapture(e.pointerId); start&&start(at(e)); });
+  el.addEventListener('pointermove',e=>{ if(el.hasPointerCapture(e.pointerId)) move(at(e)); });
+  el.addEventListener('lostpointercapture',()=>end&&end());
+}
+
+/* ---------- ① 공기와 물 ---------- */
+// 눈금 1mL = 5px. A는 0 눈금이 168에서 왼쪽으로, B는 272에서 오른쪽으로
+const K1=5, ZA=168, ZB=272, ROD1=112, CY=70, IH=36, NAIR=12;
+let fluid='air', hold=false, va=10, vb=0, touched=false, stop1=()=>{};
+const rec1={air:{},water:{}};
+// A를 밀어 a(mL)가 되기를 바랄 때 실제 A · B 눈금. 공기는 A를 약 1mL 밀어야 B가 움직이기 시작한다
+function solve1(f,h,req){
+  if(h) return [clamp(req,f==='air'?5:9.8,10),0];      // B를 잡으면 : 공기 10→5mL(압력 2배), 물은 거의 그대로
+  const a=clamp(req,0,10), d=10-a;
+  return [a,f==='air'?Math.max(0,d-1):d];
+}
+// 통 속 알갱이. 크기는 그대로, 공기는 개수가 그대로라 부피가 줄면 촘촘해진다
+function dots(x0,x1,n){
+  const y0=CY-IH/2, len=x1-x0; let s='';
+  if(len<2) return '';
+  if(fluid==='water'){ const g=6.2;
+    for(let c=0;c<Math.floor(len/g);c++) for(let r=0;r<5;r++){ const x=x0+g/2+c*g+(r%2?g/2:0); if(x<x1-2.5) s+=`<circle cx="${x}" cy="${y0+4+r*7}" r="2.7"/>`; }
+  } else for(let i=0;i<n;i++){ const x=x0+len*(i+.5)/n+(frac(i*.37+.2)-.5)*Math.min(4,len/n*.6); s+=`<circle cx="${x}" cy="${y0+5+frac(i*.618+.15)*(IH-10)}" r="2.7"/>`; }
+  return s;
+}
+function syr1(Z,g,v,n){   // g = -1 (A, 왼쪽으로) · +1 (B, 오른쪽으로)
+  const X=m=>Z+g*K1*m, fr=X(v), th=fr+g*ROD1, end=Z+g*108, water=fluid==='water';
+  let s=box(Z,Z-g*14,CY-5,10,'fill="#eef4f9" stroke="#7d8d9c" stroke-width="2"')
+    +box(Z,end,CY-IH/2-3,IH+6,'rx="4" '+GLASS)+box(end,end+g*5,CY-28,56,'rx="2" fill="#e3e9ef" stroke="#7d8d9c" stroke-width="2"')
+    +box(Z,fr,CY-IH/2,IH,`fill="${water?'var(--water)':'#f3f6f9'}"`)
+    +`<g fill="${water?'var(--blue-d)':'var(--steel)'}">${dots(Math.min(Z,fr),Math.max(Z,fr),n)}</g>`;
+  for(let m=0;m<=20;m++){ const x=X(m); s+=line([x,CY-IH/2-3],[x,CY-IH/2+(m%5?3:8)],'#7d8d9c',1.5); if(m%5===0) s+=`<text class="lab s" x="${x}" y="${CY-IH/2-8}" text-anchor="middle">${m}</text>`; }
+  return s+box(fr,fr+g*7,CY-IH/2,IH,'fill="#2b3238"')+box(fr+g*7,th,CY-5,10,'fill="#e3e9ef" stroke="#7d8d9c" stroke-width="1.5"')
+    +box(th,th+g*5,CY-26,52,'rx="2" fill="#e3e9ef" stroke="#7d8d9c" stroke-width="2"');
+}
+function draw1(){
+  const water=fluid==='water', nA=vb>0?Math.round(NAIR*va/(va+vb)):NAIR, thA=ZA-K1*va-ROD1, thB=ZB+K1*vb+ROD1;
+  let h=`<path d="M182 70C218 70 196 140 220 140S222 70 258 70" fill="none" stroke="#9fb0c0" stroke-width="11"/>`
+    +`<path d="M182 70C218 70 196 140 220 140S222 70 258 70" fill="none" stroke="${water?'var(--water)':'#f3f6f9'}" stroke-width="6"/>`
+    +syr1(ZA,-1,va,nA)+syr1(ZB,1,vb,NAIR-nA)
+    +`<text class="lab big" x="114" y="124" text-anchor="middle">A</text><text class="lab big" x="326" y="124" text-anchor="middle">B</text><text class="lab s" x="220" y="162" text-anchor="middle">튜브</text>`
+    +`<circle cx="${thA-2.5}" cy="${CY}" r="12" fill="var(--warm)" stroke="var(--warm-d)" stroke-width="3"/>`;
+  if(!touched) h+=line([thA+14,CY],[thA+30,CY],'var(--warm-d)',4)+arrowHead([thA+42,CY],[1,0],'var(--warm-d)');
+  if(hold) h+=`<rect x="${thB-9}" y="${CY-33}" width="22" height="66" rx="9" fill="var(--warm)" fill-opacity=".4" stroke="var(--warm-d)" stroke-width="3"/><text class="lab w" x="${thB+2}" y="${CY-39}" text-anchor="middle">꽉!</text>`;
+  $('#sDraw').innerHTML=h; $('#sGrab').setAttribute('cx',thA-2.5);
+  $('#aV').innerHTML=`A 눈금 : <b>${r1(va)}mL</b>`; $('#bV').innerHTML=`B 눈금 : <b>${r1(vb)}mL</b>`; $('#aO').textContent=r1(va)+'mL';
+  $('#pV').innerHTML=water?'물 부피 : <b>거의 그대로</b>':`공기 압력 : 처음의 <b>${r1(10/(va+vb))}배</b>`;
+}
+function text1(released){
+  const el=$('#sSay'), d=10-va;
+  if(released) return say(el,'손을 떼자 눌린 공기가 다시 늘어나 A가 <b>밀려 나왔어요</b>.<small>공기는 누르면 줄고, 떼면 다시 늘어나요</small>','good');
+  if(d<.05) return say(el,'<b>주황 손잡이</b>를 오른쪽으로 끌어 A를 밀어 봐요.<small>아래 막대를 움직여도 돼요</small>');
+  if(hold) return fluid==='air'
+    ? say(el,'공기는 알갱이 사이가 넓어서, 누르면 알갱이 사이가 좁아지며 <b>부피가 줄어요</b>.'+(va<=5?'<small>압력이 2배가 되면 부피는 절반이 돼요 (10 → 5mL). 손을 떼 볼까요?</small>':'<small>더 꾹 밀어 봐요</small>'),'good')
+    : say(el,'물은 알갱이가 서로 가까이 붙어 있어서 눌러도 <b>부피가 거의 줄지 않아요</b>.'+`<small>A는 10 → ${r1(va)}mL, 거의 그대로예요</small>`,'good');
+  if(fluid==='water') return say(el,'물을 채운 주사기는 한쪽을 밀면 반대쪽 피스톤이 <b>바로, 민 만큼</b> 밀려 나와요.'+`<small>A를 ${r1(d)}mL 밀자 B도 ${r1(vb)}mL 나왔어요</small>`,'good');
+  if(vb<.05) return say(el,'A를 밀었는데 B는 <b>아직</b> 안 나와요.<small>공기가 먼저 눌려 부피가 줄고 있어요</small>');
+  say(el,'공기도 반대쪽을 밀지만, 공기가 먼저 눌려 부피가 줄기 때문에 반대쪽 피스톤이 <b>늦게, 덜</b> 움직여요.'+`<small>A를 ${r1(d)}mL 밀었는데 B는 ${r1(vb)}mL 나왔어요</small>`,'good');
+}
+function renderRec1(){
+  const name={air:'공기',water:'물'};
+  $('#sRec').innerHTML=['air','water'].map(f=>{ const r=rec1[f];
+    return `<tr><td>${name[f]}</td><td class="${r.free?'':'empty'}">${r.free||'-'}</td><td class="${r.hold?'':'empty'}">${r.hold?`10 → ${r1(r.hold)}mL`:'-'}</td></tr>`; }).join('');
+  $('#sCore').hidden=!((rec1.air.free||rec1.air.hold)&&(rec1.water.free||rec1.water.hold));
+}
+function set1(req){
+  stop1(); [va,vb]=solve1(fluid,hold,req); $('#aR').value=va;
+  if(va<10-.05) touched=true;
+  const r=rec1[fluid];
+  if(!hold&&vb>.05&&!r.free) r.free=fluid==='air'?'늦게, 덜 나왔어요':'바로 나왔어요';
+  if(hold&&va<10-.05) r.hold=Math.min(r.hold||10,va);
+  draw1(); text1(); renderRec1();
+}
+function release1(){   // B를 잡고 공기를 누르다 손을 떼면 A가 다시 밀려 나온다
+  if(!(hold&&fluid==='air')||va>=10) return;
+  const a0=va; stop1();
+  stop1=tween(700,k=>{ va=a0+(10-a0)*ease(k); $('#aR').value=va; draw1(); },()=>{ va=10; draw1(); text1(true); });
+}
+function mode1(){
+  stop1(); va=10; vb=0; touched=false; $('#aR').value=10;
+  $$('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===fluid)); $('#hold').setAttribute('aria-pressed',hold);
+  draw1(); text1();
+}
+$$('[data-f]').forEach(b=>b.onclick=()=>{ fluid=b.dataset.f; mode1(); });
+$('#hold').onclick=()=>{ hold=!hold; mode1(); };
+$('#aR').oninput=e=>set1(+e.target.value);
+$('#aR').onchange=release1;
+draggable($('#sGrab'),$('#sSvg'),{ start:()=>stop1(), move:p=>set1((ZA-ROD1-p[0]-2.5)/K1), end:release1 });
+mode1(); renderRec1();
+
+/* ---------- 내 다리 (옆에서 본 모습 · 1px = 1mm) ---------- */
+// 받침 피스톤이 나온 길이(mm) : 상판이 0°, 2°, 4° … 72° 열릴 때 (kin.py · a = 60mm, 50°). 약 43mm에서 더 안 올라간다
+const ST=[0,3.12,5.98,8.62,11.07,13.34,15.47,17.46,19.34,21.11,22.79,24.38,25.90,27.35,28.74,30.07,31.35,32.59,33.79,34.95,36.07,37.17,38.24,39.29,40.31,41.32,41.54,41.75,41.94,42.12,42.28,42.43,42.57,42.69,42.80,42.89,42.97];
+const SMAX=ST[ST.length-1], OPEN=2*(ST.length-1);
+const ML=10/Math.PI;                         // 손이 1mL 밀면 받침 피스톤이 약 3.2mm 나온다 (안지름 20mm, 두 주사기 크기 같음)
+const PUSHMAX=SMAX/ML;                       // 다 열릴 때까지 손이 미는 물 ≈ 13.5mL
+const tipCm=th=>28*Math.PI*th/180;           // 상판 끝은 회전축에서 약 28cm, 원을 따라 움직인 길이
+function openOf(s){ if(s<=0) return 0; if(s>=SMAX) return OPEN; let i=0; while(ST[i+1]<s) i++; return 2*i+2*(s-ST[i])/(ST[i+1]-ST[i]); }
+const W=(x,z)=>[14+x,420-z], PIV=W(100,130), C0=W(152.93,108.57), V0=15, K3=5.6, Y0=436, ROD3=118;
+const thumbY=v=>Y0-K3*v-ROD3;
+// th : 상판이 열린 정도, s : 받침 피스톤이 나온 길이(mm), v : 손 주사기 눈금, bub : 방울 하나의 부피(mL) 목록
+function bridge(th,s,v,bub,full){
+  const L=(x,y)=>[PIV[0]+x,PIV[1]-y], tube='M262.7 391.8C280 405 284 462 312 462H424Q446 462 446 450';
+  let h=`<rect x="10" y="420" width="408" height="10" rx="2" fill="#e4eaf0" stroke="#c3ccd6" stroke-width="2"/>`
+    +`<g opacity=".32">${stick(W(25,9),W(175,9))+stick(W(47,9),W(100,130))+stick(W(153,9),W(100,130))+stick(W(100,18),W(100,166))}</g>`   // 탑 (뒤에 흐리게)
+    +stick(W(372,9),W(372,106),14)                                                                                                       // 교각
+    +stick(W(62.5,3.2),W(177.4,99.6))+stick(W(163.6,99.6),W(278.5,3.2));                                                                 // ㅅ자 받침 (버팀대 · 레일)
+  // 상판 (트러스 벽 · 판 · 밀판)을 회전축 둘레로 돌린다
+  h+=`<g transform="rotate(${-th} ${PIV})">`
+    +box(PIV[0]-18,PIV[0]+291,PIV[1]+5,5,'fill="#f3dcb5" stroke="var(--wood-d)" stroke-width="1.5"')
+    +box(PIV[0]+2,PIV[0]+152,PIV[1]+10,4,'fill="var(--warm)" stroke="var(--warm-d)" stroke-width="1.5"')
+    +stick(L(-11,0),L(275,0))+stick(L(64,114),L(200,114))+stick(L(0,0),L(66,114))+stick(L(66,114),L(132,0))+stick(L(132,0),L(198,114))+stick(L(198,114),L(264,0))
+    +`<text class="lab" x="${PIV[0]+198}" y="${PIV[1]-16}" text-anchor="middle">상판</text>`
+    +(full?`<text class="lab w" x="${PIV[0]+110}" y="${PIV[1]+30}" text-anchor="middle">밀판</text>`:'')+`</g>`;
+  // 받침 주사기 : 레일을 따라 40° 기울어짐. 0 = 피스톤 머리(밀판에 닿는 곳), 112 = 0 눈금
+  h+=`<g transform="translate(${C0}) rotate(40)">`
+    +box(40,112,-12,24,'rx="3" '+GLASS)+box(112,125,-3.5,7,'fill="#eef4f9" stroke="#7d8d9c" stroke-width="1.5"')
+    +box(112-s,112,-10,20,'fill="var(--water)"')+box(106-s,112-s,-10,20,'fill="#2b3238"')
+    +box(-s,106-s,-3,6,'fill="#e3e9ef" stroke="#7d8d9c" stroke-width="1.2"')+box(-s,3-s,-11,22,'fill="#c9d3dc" stroke="#7d8d9c" stroke-width="1.5"')+`</g>`;
+  // 튜브 · 공기 방울
+  h+=`<path d="${tube}" fill="none" stroke="#9fb0c0" stroke-width="15"/><path d="${tube}" fill="none" stroke="var(--water)" stroke-width="10"/>`;
+  const bx=bub.length===1?[368]:[330,368,406];
+  bub.forEach((b,i)=>{ const w=b*22; h+=`<rect x="${bx[i]-w/2}" y="456.5" width="${w}" height="11" rx="5.5" fill="#fff" stroke="var(--ink)" stroke-width="1.8"/>`; });
+  // 손 주사기 (세워서 · 크게 그림)
+  const fr=Y0-K3*v, ty=thumbY(v);
+  h+=box(432,460,Y0-K3*20-6,K3*20+6,'rx="3" '+GLASS)+box(442,450,Y0,14,'fill="#eef4f9" stroke="#7d8d9c" stroke-width="1.5"')
+    +box(424,468,Y0-K3*20-9,4,'fill="#e3e9ef" stroke="#7d8d9c" stroke-width="1.5"')+box(434,458,fr,Y0-fr,'fill="var(--water)"');
+  for(let m=0;m<=20;m++){ const y=Y0-K3*m; h+=line([460,y],[m%5?455:451,y],'#7d8d9c',1.4); if(m%5===0) h+=`<text class="lab s" x="464" y="${y+4.5}">${m}</text>`; }
+  h+=box(434,458,fr-7,7,'fill="#2b3238"')+box(443,449,ty,fr-7-ty,'fill="#e3e9ef" stroke="#7d8d9c" stroke-width="1.2"')
+    +box(426,466,ty-5,5,'rx="2" fill="#e3e9ef" stroke="#7d8d9c" stroke-width="2"')
+    +`<circle cx="446" cy="${ty-3}" r="11" fill="var(--warm)" stroke="var(--warm-d)" stroke-width="3"/>`;
+  if(v>V0-.05) h+=line([446,ty-38],[446,ty-24],'var(--warm-d)',4)+arrowHead([446,ty-14],[0,1],'var(--warm-d)');
+  // 이름표
+  h+=`<circle cx="${PIV[0]}" cy="${PIV[1]}" r="7" fill="#c3ccd6" stroke="#4d5966" stroke-width="2.5"/><path d="M${PIV[0]-3} ${PIV[1]}h6M${PIV[0]} ${PIV[1]-3}v6" stroke="#4d5966" stroke-width="2"/>`
+    +`<text class="lab" x="426" y="449" text-anchor="end">손 주사기</text>`
+    +`<text class="lab s" x="368" y="482" text-anchor="middle">${bub.length?'공기 방울':'튜브 (물)'}</text>`;
+  if(full) h+=`<text class="lab" x="10" y="450">바닥판</text><text class="lab" x="6" y="232">회전축</text>`+line([34,238],[106,284],'var(--navy)',2)
+    +`<text class="lab" x="184" y="392" text-anchor="middle">ㅅ자 받침</text><text class="lab" x="246" y="336">받침 주사기</text>`;
+  return h;
+}
+
+/* ---------- ② 공기 방울 ---------- */
+// 방울 하나 1.2mL(어림). 상판을 들 만큼 압력이 커지면 방울은 절반으로 눌린다. 그만큼 손이 더 밀어야 상판이 움직인다
+const B0=1.2;
+const loss2=n=>n*B0/2;
+const vmin2=n=>Math.max(0,V0-PUSHMAX-loss2(n));
+let nb=0, v2=V0;
+const rec2=new Map();
+function state2(v,n){ const d=V0-v, y=clamp(d-loss2(n),0,PUSHMAX); return {d,s:y*ML,bub:n?Array(n).fill(B0-Math.min(d,loss2(n))/n):[]}; }
+function set2(req){
+  v2=clamp(req,vmin2(nb),V0); $('#bR').value=v2;
+  const st=state2(v2,nb), th=openOf(st.s), tip=tipCm(th), end=v2<=vmin2(nb)+1e-6, full=st.s>=SMAX-1e-6;
+  $('#bDraw').innerHTML=bridge(th,st.s,v2,st.bub,false); $('#bGrab').setAttribute('cy',thumbY(v2)-3);
+  $('#bO').textContent=r1(v2)+'mL'; $('#bPush').innerHTML=`손이 민 물 : <b>${r1(st.d)}mL</b>`; $('#bTip').innerHTML=`상판 끝 : <b>${r1(tip)}cm</b>`;
+  $('#bStop').hidden=!full;
+  const el=$('#bSay');
+  if(end){ rec2.set(nb,[loss2(nb)?`${r1(loss2(nb))}mL 민 뒤`:'밀자마자',r1(tip)+'cm']); renderRec2();
+    if(!full) say(el,'손 주사기를 끝까지 밀어도 상판이 <b>덜</b> 올라갔어요.<small>방울이 먼저 눌려 줄어든 만큼 물이 덜 갔어요</small>','bad');
+    else if(nb) say(el,'방울 때문에 손 주사기를 <b>더 많이</b> 밀어야 다 열렸어요.<small>방울 3개도 해 봐요</small>','good');
+    else say(el,'상판이 다 열렸어요. <b>더 안 들어가면 멈춰요!</b><small>공기 방울을 넣고도 해 봐요</small>','good');
+  }
+  else if(st.d<.05) say(el,'공기 방울 수를 고르고 <b>주황 손잡이</b>를 아래로 밀어 봐요.<small>아래 막대를 움직여도 돼요</small>');
+  else if(nb&&st.d<loss2(nb)) say(el,'공기 방울이 먼저 눌려 <b>줄어들고</b> 있어요.<small>상판은 아직 그대로예요</small>');
+  else if(nb) say(el,'방울이 줄어든 다음에야 상판이 <b>늦게</b> 올라가요.<small>같은 만큼 밀어도 방울이 없을 때보다 덜 올라가요</small>');
+  else say(el,'방울이 없으면 손 주사기를 밀자마자 상판이 <b>바로</b> 올라가요.','good');
+}
+function renderRec2(){
+  const rows=[...rec2].sort((a,b)=>a[0]-b[0]);
+  $('#bRec').innerHTML=rows.length?rows.map(([n,[a,b]])=>`<tr><td>${n}개</td><td>${a}</td><td>${b}</td></tr>`).join('')
+    :'<tr><td class="empty" colspan="3">손 주사기를 끝까지 밀면 여기에 적혀요</td></tr>';
+  $('#bCore').hidden=!(rec2.has(0)&&rec2.has(3));
+}
+function pick2(n){ nb=n; $$('[data-n]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n)); set2(V0); }
+$$('[data-n]').forEach(b=>b.onclick=()=>pick2(+b.dataset.n));
+$('#bR').oninput=e=>set2(+e.target.value);
+draggable($('#bGrab'),$('#bSvg'),{ move:p=>set2((Y0-ROD3-p[1]-3)/K3) });
+pick2(0); renderRec2();
+
+/* ---------- ③ 내 다리 들기 ---------- */
+const VMIN3=V0-PUSHMAX;                      // ≈ 1.5mL 남으면 더 안 들어간다
+function set3(req){
+  const v=clamp(req,VMIN3,V0), s=(V0-v)*ML, th=openOf(s), tip=tipCm(th), full=s>=SMAX-1e-6;
+  $('#hR').value=v; $('#hDraw').innerHTML=bridge(th,s,v,[],true); $('#hGrab').setAttribute('cy',thumbY(v)-3);
+  $('#hO').textContent=r1(v)+'mL'; $('#hPush').innerHTML=`손이 민 물 : <b>${r1(V0-v)}mL</b>`;
+  $('#hPf').style.width=s/10/36*100+'%'; $('#hTf').style.width=tip/36*100+'%';
+  $('#hPv').textContent=r1(s/10)+'cm'; $('#hTv').textContent=r1(tip)+'cm'; $('#hStop').hidden=!full;
+  const el=$('#hSay');
+  if(full){ say(el,`피스톤이 약 ${r1(SMAX/10)}cm 나오자 상판이 다 열렸어요. <b>더 안 들어가면 멈춰요!</b><small>세게 밀면 튜브가 빠져요</small>`,'good'); $('#hCore').hidden=false; }
+  else if(s<.5) say(el,'<b>주황 손잡이</b>를 아래로 끌어 손 주사기를 밀어 봐요.<small>아래 막대를 움직여도 돼요</small>');
+  else say(el,`피스톤이 <b>${r1(s/10)}cm</b> 나오는 동안 상판 끝은 <b>${r1(tip)}cm</b> 움직였어요.<small>받침 주사기는 회전축 가까이(약 6cm)를 밀어요</small>`,'good');
+}
+$('#hR').oninput=e=>set3(+e.target.value);
+draggable($('#hGrab'),$('#hSvg'),{ move:p=>set3((Y0-ROD3-p[1]-3)/K3) });
+set3(V0);
+
+/* ---------- ④ OX (교재 14쪽) ---------- */
+const OX=[
+  ['끝을 막은 주사기 속 공기를 누르면, 공기의 부피가 줄어든다.',true,'공기는 알갱이 사이가 넓어서, 누르면 알갱이 사이가 좁아지며 부피가 줄어요.'],
+  ['물은 세게 누르면 부피가 절반으로 줄어든다.',false,'거의 줄지 않아요.'],
+  ['공기를 넣은 주사기 두 개를 튜브로 이어도, 한쪽을 밀면 반대쪽이 움직인다.',true,'늦게, 덜 움직여요.'],
+  ['튜브가 구부러져 있으면 물이 힘을 전하지 못한다.',false,'구부러져도 전해요.'],
+  ['튜브 속에 공기 방울이 있으면 상판이 늦게 올라간다.',true,'방울이 먼저 눌려 줄어들어서, 상판이 늦게, 덜 올라가요.'],
+];
+let qi=0, score=0;
+$('#qt').textContent=OX.length;
+function showQ(){
+  $('#ox').hidden=false; $('#qn').textContent=qi+1; $('#sc').textContent=score; $('#q').textContent=OX[qi][0];
+  $('#qfb').textContent=''; $('#qfb').className='fb'; $('#qnext').hidden=true; $$('#ox button').forEach(b=>b.disabled=false);
+}
+$$('#ox button').forEach(b=>b.onclick=()=>{
+  const [,yes,why]=OX[qi], ans=yes?'O':'X', ok=b.dataset.a===ans; $$('#ox button').forEach(x=>x.disabled=true);
+  if(ok) score++;
+  $('#sc').textContent=score; $('#qfb').className='fb '+(ok?'good':'bad');
+  $('#qfb').textContent=(ok?`딩동댕! 정답은 ${ans}예요. `:`아쉬워요. 정답은 ${ans}예요. `)+why;
+  $('#qnext').textContent=qi<OX.length-1?'다음 문제':'결과 보기'; $('#qnext').hidden=false; $('#qnext').focus({preventScroll:true});
+});
+$('#qnext').onclick=()=>{
+  if(qi===OX.length){ qi=0; score=0; showQ(); return; }
+  if(++qi<OX.length){ showQ(); return; }
+  $('#q').textContent=`${OX.length}문제 중 ${score}문제를 맞혔어요!`; $('#ox').hidden=true; $('#qfb').className='fb good';
+  $('#qfb').textContent=score===OX.length?'모두 맞혔어요! 물은 눌러도 부피가 거의 줄지 않아서 힘을 반대쪽까지 전해요.':'앞의 탭을 다시 눌러 보고 또 도전해요.';
+  $('#qnext').textContent='다시 풀기'; if(score===OX.length) confetti();
+};
+showQ();
+
+/* ---------- 확인 (콘솔) ---------- */
+console.assert(solve1('air',false,9)[1]===0&&r1(solve1('air',false,5)[1])===4&&solve1('water',false,5)[1]===5,'B가 나온 양');
+console.assert(solve1('air',true,0)[0]===5&&solve1('water',true,0)[0]===9.8,'B를 잡았을 때 A');
+console.assert(r1(VMIN3)===1.5&&r1(SMAX/10)===4.3&&r1(tipCm(OPEN))===35.2,'내 다리 숫자',VMIN3,tipCm(OPEN));
+console.assert(vmin2(0)===VMIN3&&r1(vmin2(1))===.9&&vmin2(3)===0&&tipCm(openOf(state2(0,3).s))<30,'공기 방울');
+
+/* ---------- 시작 (주소 끝 #tab1~#tab4 로 처음 탭 고르기) ---------- */
+const hashTab=location.hash.match(/^#tab([1-4])$/);
+showTab(hashTab?hashTab[1]-1:0);
+</script>
+</body>
+</html>

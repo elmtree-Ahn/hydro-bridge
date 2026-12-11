@@ -164,8 +164,8 @@ footer span{white-space:nowrap}
 
 <nav>
   <button class="tab" data-t="0">공기와 물</button>
-  <button class="tab" data-t="1">공기 방울</button>
-  <button class="tab" data-t="2">내 다리 들기</button>
+  <button class="tab" data-t="1">내 다리 들기</button>
+  <button class="tab" data-t="2">공기 방울</button>
   <button class="tab" data-t="3">OX 퀴즈</button>
 </nav>
 
@@ -176,7 +176,7 @@ footer span{white-space:nowrap}
     <h2>A를 밀면 B는 어떻게 될까?</h2>
     <div class="chips">
       <span>속 :</span><button class="chip" data-f="air">공기</button><button class="chip" data-f="water">물</button>
-      <i aria-hidden="true"></i><button class="chip hold" id="hold" aria-pressed="false">B 꽉 잡기</button>
+      <i aria-hidden="true"></i><button class="chip hold" id="hold" aria-pressed="false">B 피스톤 누르기</button>
     </div>
     <div class="white-box">
       <svg id="sSvg" viewBox="-16 0 458 172" role="img" aria-label="튜브로 이은 주사기 A와 B. A의 손잡이를 밀면 B의 피스톤이 움직여요">
@@ -187,8 +187,8 @@ footer span{white-space:nowrap}
     </div>
     <label class="rng"><span>A 밀기</span><input type="range" id="aR" min="0" max="10" step="0.1" value="10" dir="rtl"><output id="aO"></output></label>
     <p class="say" id="sSay" aria-live="polite"></p>
-    <table class="rec"><thead><tr><th>주사기 속</th><th>A를 밀 때 B는</th><th>B를 잡고 밀 때 A 눈금</th></tr></thead><tbody id="sRec"></tbody></table>
-    <p class="core" id="sCore" hidden><span>핵심</span>물은 눌러도 부피가 거의 줄지 않아서, 물을 가득 채운 주사기 한쪽을 밀면 그 힘이 관을 따라 반대쪽으로 전해진다</p>
+    <table class="rec"><thead><tr><th>주사기 속</th><th>A를 밀 때 B는</th><th>B 피스톤을 누르고 밀 때 A 눈금</th></tr></thead><tbody id="sRec"></tbody></table>
+    <p class="core" id="sCore" hidden><span>핵심</span>물은 눌러도 부피가 거의 줄지 않아서, 한쪽에서 민 힘이 관을 따라 반대쪽으로 전해진다</p>
   </div>
   <div class="note">
     <p><b>피스톤</b> : 주사기 통 안에서 앞뒤로 움직이며, 통 속의 공기나 물을 밀어내는 부분</p>
@@ -197,30 +197,7 @@ footer span{white-space:nowrap}
   </div>
 </section>
 
-<!-- ② 공기 방울 -->
-<section class="panel" id="p1">
-  <div class="card">
-    <h2>튜브에 공기 방울이 있으면?</h2>
-    <div class="chips"><span>공기 방울 :</span><button class="chip" data-n="0">0개</button><button class="chip" data-n="1">1개</button><button class="chip" data-n="3">3개</button></div>
-    <div class="white-box">
-      <svg id="bSvg" viewBox="0 0 484 488" role="img" aria-label="옆에서 본 내 다리. 물을 채운 튜브에 공기 방울이 있어요">
-        <g class="draw" id="bDraw"></g>
-        <circle class="grab" id="bGrab" r="30" cx="446" fill="transparent"/>
-      </svg>
-      <div class="pills"><span class="pill" id="bPush"></span><span class="pill" id="bTip"></span><span class="pill stop" id="bStop" hidden>더 안 들어가면 멈춰요!</span></div>
-    </div>
-    <label class="rng"><span>손 주사기 눈금</span><input type="range" id="bR" min="0" max="15" step="0.1" value="15" dir="rtl"><output id="bO"></output></label>
-    <p class="say" id="bSay" aria-live="polite"></p>
-    <table class="rec"><thead><tr><th>공기 방울</th><th>상판이 움직이기 시작</th><th>끝까지 밀었을 때 상판 끝</th></tr></thead><tbody id="bRec"></tbody></table>
-    <p class="core" id="bCore" hidden><span>튜브 속에 공기 방울이 있으면</span>방울이 먼저 눌려 줄어들어서, 상판이 늦게, 덜 올라가요</p>
-  </div>
-  <div class="note">
-    <p>상판이 늦게 올라가면 <b>공기 방울을 빼요</b>. 손 주사기를 물컵 속에서 빼고, 물을 다시 빨아 끝을 위로 들어 톡톡 쳐 공기를 빼요. 튜브 끝은 물컵 속에서 꽂아요.</p>
-    <p>그림 속 방울 크기와 숫자는 어림한 값이에요.</p>
-  </div>
-</section>
-
-<!-- ③ 내 다리 들기 -->
+<!-- ② 내 다리 들기 -->
 <section class="panel" id="p2">
   <div class="card">
     <h2>손 주사기를 조금 밀면 상판은?</h2>
@@ -234,17 +211,41 @@ footer span{white-space:nowrap}
         <div class="bar"><span>받침 피스톤이 나온 길이</span><div class="track"><div class="fill p" id="hPf"></div></div><b id="hPv"></b></div>
         <div class="bar"><span>상판 끝이 움직인 길이</span><div class="track"><div class="fill w" id="hTf"></div></div><b id="hTv"></b></div>
       </div>
-      <div class="pills"><span class="pill" id="hPush"></span><span class="pill stop" id="hStop" hidden>더 안 들어가면 멈춰요!</span></div>
+      <div class="pills"><span class="pill" id="hPush"></span><span class="pill stop" id="hStop" hidden>여기서 멈춰요!</span></div>
     </div>
     <label class="rng"><span>손 주사기 눈금</span><input type="range" id="hR" min="0" max="15" step="0.1" value="15" dir="rtl"><output id="hO"></output></label>
     <p class="say" id="hSay" aria-live="polite"></p>
-    <p class="core" id="hCore" hidden><span>핵심</span>튜브 속 물이 손의 힘을 다리 밑까지 전하고, 받침 주사기가 회전축 가까이를 밀어 상판이 크게 열린다</p>
+    <p class="core" id="hCore" hidden><span>핵심</span>받침 주사기가 회전축 가까이를 밀기 때문에, 피스톤이 조금만 나와도 상판이 크게 열린다</p>
   </div>
   <div class="note">
     <p><b>유압 장치</b> : 관 속에 가득 채운 액체로 힘을 전해, 떨어진 곳의 물체를 움직이는 장치</p>
     <p>두 주사기는 크기가 같아서, 손이 민 물만큼 받침 피스톤이 나와요. 1mL를 밀면 약 0.32cm 나와요.</p>
-    <p>받침 주사기는 회전축에서 약 6cm 떨어진 밀판을 밀어요. 회전축 가까이를 밀면 힘은 더 들지만, 조금만 밀어도 회전축에서 먼 상판 끝(약 28cm)이 크게 움직여요.</p>
+    <p>받침 주사기가 회전축에서 약 6cm인 곳을 밀어서, 피스톤이 약 4cm 나오면 상판 끝(회전축에서 약 28cm)은 약 30cm 움직여요. 회전축 가까이를 밀면 힘은 더 들지만, 조금만 밀어도 먼 상판 끝이 크게 움직여요.</p>
+    <p>상판이 절반보다 조금 더 열리면 멈춰요. 끝까지 밀면 상판이 뒤로 넘어가요.</p>
     <p>상판을 드는 힘은 내 손에서 나오고, 튜브 속 물은 그 힘을 다리 밑까지 옮겨 줘요. 숫자는 어림한 값이에요.</p>
+  </div>
+</section>
+
+<!-- ③ 공기 방울 -->
+<section class="panel" id="p1">
+  <div class="card">
+    <h2>튜브에 공기 방울이 있으면?</h2>
+    <div class="chips"><span>공기 방울 :</span><button class="chip" data-n="0">0개</button><button class="chip" data-n="1">1개</button><button class="chip" data-n="3">3개</button></div>
+    <div class="white-box">
+      <svg id="bSvg" viewBox="0 0 484 488" role="img" aria-label="옆에서 본 내 다리. 물을 채운 튜브에 공기 방울이 있어요">
+        <g class="draw" id="bDraw"></g>
+        <circle class="grab" id="bGrab" r="30" cx="446" fill="transparent"/>
+      </svg>
+      <div class="pills"><span class="pill" id="bPush"></span><span class="pill" id="bTip"></span><span class="pill stop" id="bStop" hidden>여기서 멈춰요!</span></div>
+    </div>
+    <label class="rng"><span>손 주사기 눈금</span><input type="range" id="bR" min="0" max="15" step="0.1" value="15" dir="rtl"><output id="bO"></output></label>
+    <p class="say" id="bSay" aria-live="polite"></p>
+    <table class="rec"><thead><tr><th>공기 방울</th><th>상판이 움직이기 시작</th><th>끝까지 밀었을 때 상판 끝</th></tr></thead><tbody id="bRec"></tbody></table>
+    <p class="core" id="bCore" hidden><span>튜브 속에 공기 방울이 있으면</span>방울이 먼저 눌려 줄어들어서, 상판이 늦게, 덜 올라가요</p>
+  </div>
+  <div class="note">
+    <p>상판이 늦게 올라가면 <b>공기 방울을 빼요</b>. 손 주사기를 물컵 속에서 빼고, 물을 다시 빨아 끝을 위로 들어 톡톡 쳐 공기를 빼요. 튜브 끝은 물컵 속에서 꽂아요.</p>
+    <p>그림 속 방울 크기와 숫자는 어림한 값이에요.</p>
   </div>
 </section>
 
@@ -322,7 +323,7 @@ let fluid='air', hold=false, va=10, vb=0, touched=false, stop1=()=>{};
 const rec1={air:{},water:{}};
 // A를 밀어 a(mL)가 되기를 바랄 때 실제 A · B 눈금. 공기는 A를 약 1mL 밀어야 B가 움직이기 시작한다
 function solve1(f,h,req){
-  if(h) return [clamp(req,f==='air'?5:9.8,10),0];      // B를 잡으면 : 공기 10→5mL(압력 2배), 물은 거의 그대로
+  if(h) return [clamp(req,f==='air'?5:9.8,10),0];      // B 피스톤을 누르면 : 공기 10→5mL(압력 2배), 물은 거의 그대로
   const a=clamp(req,0,10), d=10-a;
   return [a,f==='air'?Math.max(0,d-1):d];
 }
@@ -353,7 +354,7 @@ function draw1(){
     +`<text class="lab big" x="114" y="124" text-anchor="middle">A</text><text class="lab big" x="326" y="124" text-anchor="middle">B</text><text class="lab s" x="220" y="162" text-anchor="middle">튜브</text>`
     +`<circle cx="${thA-2.5}" cy="${CY}" r="12" fill="var(--warm)" stroke="var(--warm-d)" stroke-width="3"/>`;
   if(!touched) h+=line([thA+14,CY],[thA+30,CY],'var(--warm-d)',4)+arrowHead([thA+42,CY],[1,0],'var(--warm-d)');
-  if(hold) h+=`<rect x="${thB-9}" y="${CY-33}" width="22" height="66" rx="9" fill="var(--warm)" fill-opacity=".4" stroke="var(--warm-d)" stroke-width="3"/><text class="lab w" x="${thB+2}" y="${CY-39}" text-anchor="middle">꽉!</text>`;
+  if(hold) h+=`<rect x="${thB-9}" y="${CY-33}" width="22" height="66" rx="9" fill="var(--warm)" fill-opacity=".4" stroke="var(--warm-d)" stroke-width="3"/><text class="lab w" x="${thB+2}" y="${CY-39}" text-anchor="middle">꾹!</text>`;
   $('#sDraw').innerHTML=h; $('#sGrab').setAttribute('cx',thA-2.5);
   $('#aV').innerHTML=`A 눈금 : <b>${r1(va)}mL</b>`; $('#bV').innerHTML=`B 눈금 : <b>${r1(vb)}mL</b>`; $('#aO').textContent=r1(va)+'mL';
   $('#pV').innerHTML=water?'물 부피 : <b>거의 그대로</b>':`공기 압력 : 처음의 <b>${r1(10/(va+vb))}배</b>`;
@@ -363,11 +364,11 @@ function text1(released){
   if(released) return say(el,'손을 떼자 눌린 공기가 다시 늘어나 A가 <b>밀려 나왔어요</b>.<small>공기는 누르면 줄고, 떼면 다시 늘어나요</small>','good');
   if(d<.05) return say(el,'<b>주황 손잡이</b>를 오른쪽으로 끌어 A를 밀어 봐요.<small>아래 막대를 움직여도 돼요</small>');
   if(hold) return fluid==='air'
-    ? say(el,'공기는 알갱이 사이가 넓어서, 누르면 알갱이 사이가 좁아지며 <b>부피가 줄어요</b>.'+(va<=5?'<small>압력이 2배가 되면 부피는 절반이 돼요 (10 → 5mL). 손을 떼 볼까요?</small>':'<small>더 꾹 밀어 봐요</small>'),'good')
-    : say(el,'물은 알갱이가 서로 가까이 붙어 있어서 눌러도 <b>부피가 거의 줄지 않아요</b>.'+`<small>A는 10 → ${r1(va)}mL, 거의 그대로예요</small>`,'good');
-  if(fluid==='water') return say(el,'물을 채운 주사기는 한쪽을 밀면 반대쪽 피스톤이 <b>바로, 민 만큼</b> 밀려 나와요.'+`<small>A를 ${r1(d)}mL 밀자 B도 ${r1(vb)}mL 나왔어요</small>`,'good');
+    ? say(el,'공기는 알갱이 사이가 넓어 눌리면 <b>부피가 줄어요</b>.'+(va<=5?'<small>온도가 같을 때 압력이 2배면 부피는 절반이에요 (10 → 5mL). 손을 떼 볼까요?</small>':'<small>더 꾹 밀어 봐요</small>'),'good')
+    : say(el,'물은 알갱이가 서로 가까이 붙어 있어서, 눌러도 <b>부피가 거의 줄지 않아요</b>.'+`<small>A는 10 → ${r1(va)}mL, 거의 그대로예요</small>`,'good');
+  if(fluid==='water') return say(el,'물을 채운 두 주사기는 A를 밀면, B의 피스톤이 <b>바로 민 만큼</b> 밀려 나와요.'+`<small>A를 ${r1(d)}mL 밀자 B도 ${r1(vb)}mL 나왔어요</small>`,'good');
   if(vb<.05) return say(el,'A를 밀었는데 B는 <b>아직</b> 안 나와요.<small>공기가 먼저 눌려 부피가 줄고 있어요</small>');
-  say(el,'공기도 반대쪽을 밀지만, 공기가 먼저 눌려 부피가 줄기 때문에 반대쪽 피스톤이 <b>늦게, 덜</b> 움직여요.'+`<small>A를 ${r1(d)}mL 밀었는데 B는 ${r1(vb)}mL 나왔어요</small>`,'good');
+  say(el,'공기도 B를 밀지만, 공기가 먼저 눌려 부피가 줄기 때문에 B의 피스톤은 <b>늦게, 덜</b> 움직여요.'+`<small>A를 ${r1(d)}mL 밀었는데 B는 ${r1(vb)}mL 나왔어요</small>`,'good');
 }
 function renderRec1(){
   const name={air:'공기',water:'물'};
@@ -383,7 +384,7 @@ function set1(req){
   if(hold&&va<10-.05) r.hold=Math.min(r.hold||10,va);
   draw1(); text1(); renderRec1();
 }
-function release1(){   // B를 잡고 공기를 누르다 손을 떼면 A가 다시 밀려 나온다
+function release1(){   // B 피스톤을 누르고 공기를 밀다 손을 떼면 A가 다시 밀려 나온다
   if(!(hold&&fluid==='air')||va>=10) return;
   const a0=va; stop1();
   stop1=tween(700,k=>{ va=a0+(10-a0)*ease(k); $('#aR').value=va; draw1(); },()=>{ va=10; draw1(); text1(true); });
@@ -401,11 +402,12 @@ draggable($('#sGrab'),$('#sSvg'),{ start:()=>stop1(), move:p=>set1((ZA-ROD1-p[0]
 mode1(); renderRec1();
 
 /* ---------- 내 다리 (옆에서 본 모습 · 1px = 1mm) ---------- */
-// 받침 피스톤이 나온 길이(mm) : 상판이 0°, 2°, 4° … 72° 열릴 때 (kin.py · a = 60mm, 50°). 약 43mm에서 더 안 올라간다
-const ST=[0,3.12,5.98,8.62,11.07,13.34,15.47,17.46,19.34,21.11,22.79,24.38,25.90,27.35,28.74,30.07,31.35,32.59,33.79,34.95,36.07,37.17,38.24,39.29,40.31,41.32,41.54,41.75,41.94,42.12,42.28,42.43,42.57,42.69,42.80,42.89,42.97];
+// 받침 피스톤이 나온 길이(mm) : 상판이 0°, 2°, 4° … 60° 열릴 때 (kin.py · a = 60mm, 50°).
+// 60°(피스톤 약 4.2cm, 상판 끝 약 29cm)에서 멈춘다. 무게 중심이 약 80°에서 회전축을 넘어 뒤로 넘어가기 때문 (검수 1)
+const ST=[0,3.12,5.98,8.62,11.07,13.34,15.47,17.46,19.34,21.11,22.79,24.38,25.90,27.35,28.74,30.07,31.35,32.59,33.79,34.95,36.07,37.17,38.24,39.29,40.31,41.32,41.54,41.75,41.94,42.12,42.28];
 const SMAX=ST[ST.length-1], OPEN=2*(ST.length-1);
 const ML=10/Math.PI;                         // 손이 1mL 밀면 받침 피스톤이 약 3.2mm 나온다 (안지름 20mm, 두 주사기 크기 같음)
-const PUSHMAX=SMAX/ML;                       // 다 열릴 때까지 손이 미는 물 ≈ 13.5mL
+const PUSHMAX=SMAX/ML;                       // 60°까지 손이 미는 물 ≈ 13.3mL (손 주사기에 약 1.7mL 남음)
 const tipCm=th=>28*Math.PI*th/180;           // 상판 끝은 회전축에서 약 28cm, 원을 따라 움직인 길이
 function openOf(s){ if(s<=0) return 0; if(s>=SMAX) return OPEN; let i=0; while(ST[i+1]<s) i++; return 2*i+2*(s-ST[i])/(ST[i+1]-ST[i]); }
 const W=(x,z)=>[14+x,420-z], PIV=W(100,130), C0=W(152.93,108.57), V0=15, K3=5.6, Y0=436, ROD3=118;
@@ -432,7 +434,7 @@ function bridge(th,s,v,bub,full){
   // 튜브 · 공기 방울
   h+=`<path d="${tube}" fill="none" stroke="#9fb0c0" stroke-width="15"/><path d="${tube}" fill="none" stroke="var(--water)" stroke-width="10"/>`;
   const bx=bub.length===1?[368]:[330,368,406];
-  bub.forEach((b,i)=>{ const w=b*22; h+=`<rect x="${bx[i]-w/2}" y="456.5" width="${w}" height="11" rx="5.5" fill="#fff" stroke="var(--ink)" stroke-width="1.8"/>`; });
+  bub.forEach((b,i)=>{ const w=b*16; h+=`<rect x="${bx[i]-w/2}" y="456.5" width="${w}" height="11" rx="5.5" fill="#fff" stroke="var(--ink)" stroke-width="1.8"/>`; });
   // 손 주사기 (세워서 · 크게 그림)
   const fr=Y0-K3*v, ty=thumbY(v);
   h+=box(432,460,Y0-K3*20-6,K3*20+6,'rx="3" '+GLASS)+box(442,450,Y0,14,'fill="#eef4f9" stroke="#7d8d9c" stroke-width="1.5"')
@@ -452,8 +454,8 @@ function bridge(th,s,v,bub,full){
 }
 
 /* ---------- ② 공기 방울 ---------- */
-// 방울 하나 1.2mL(어림). 상판을 들 만큼 압력이 커지면 방울은 절반으로 눌린다. 그만큼 손이 더 밀어야 상판이 움직인다
-const B0=1.2;
+// 방울 하나 2mL(어림). 상판을 들 만큼 압력이 커지면 방울은 절반으로 눌린다. 그만큼 손이 더 밀어야 상판이 움직인다
+const B0=2;
 const loss2=n=>n*B0/2;
 const vmin2=n=>Math.max(0,V0-PUSHMAX-loss2(n));
 let nb=0, v2=V0;
@@ -468,8 +470,8 @@ function set2(req){
   const el=$('#bSay');
   if(end){ rec2.set(nb,[loss2(nb)?`${r1(loss2(nb))}mL 민 뒤`:'밀자마자',r1(tip)+'cm']); renderRec2();
     if(!full) say(el,'손 주사기를 끝까지 밀어도 상판이 <b>덜</b> 올라갔어요.<small>방울이 먼저 눌려 줄어든 만큼 물이 덜 갔어요</small>','bad');
-    else if(nb) say(el,'방울 때문에 손 주사기를 <b>더 많이</b> 밀어야 다 열렸어요.<small>방울 3개도 해 봐요</small>','good');
-    else say(el,'상판이 다 열렸어요. <b>더 안 들어가면 멈춰요!</b><small>공기 방울을 넣고도 해 봐요</small>','good');
+    else if(nb) say(el,'방울 때문에 손 주사기를 <b>더 많이</b> 밀어야 멈출 자리까지 열렸어요.<small>방울 3개도 해 봐요</small>','good');
+    else say(el,'절반보다 조금 더 열렸어요. <b>여기서 멈춰요!</b> 더 밀면 상판이 뒤로 넘어가요.<small>공기 방울을 넣고도 해 봐요</small>','bad');
   }
   else if(st.d<.05) say(el,'공기 방울 수를 고르고 <b>주황 손잡이</b>를 아래로 밀어 봐요.<small>아래 막대를 움직여도 돼요</small>');
   else if(nb&&st.d<loss2(nb)) say(el,'공기 방울이 먼저 눌려 <b>줄어들고</b> 있어요.<small>상판은 아직 그대로예요</small>');
@@ -489,15 +491,15 @@ draggable($('#bGrab'),$('#bSvg'),{ move:p=>set2((Y0-ROD3-p[1]-3)/K3) });
 pick2(0); renderRec2();
 
 /* ---------- ③ 내 다리 들기 ---------- */
-const VMIN3=V0-PUSHMAX;                      // ≈ 1.5mL 남으면 더 안 들어간다
+const VMIN3=V0-PUSHMAX;                      // ≈ 1.7mL 남으면 멈춘다
 function set3(req){
   const v=clamp(req,VMIN3,V0), s=(V0-v)*ML, th=openOf(s), tip=tipCm(th), full=s>=SMAX-1e-6;
   $('#hR').value=v; $('#hDraw').innerHTML=bridge(th,s,v,[],true); $('#hGrab').setAttribute('cy',thumbY(v)-3);
   $('#hO').textContent=r1(v)+'mL'; $('#hPush').innerHTML=`손이 민 물 : <b>${r1(V0-v)}mL</b>`;
-  $('#hPf').style.width=s/10/36*100+'%'; $('#hTf').style.width=tip/36*100+'%';
+  $('#hPf').style.width=s/10/30*100+'%'; $('#hTf').style.width=tip/30*100+'%';
   $('#hPv').textContent=r1(s/10)+'cm'; $('#hTv').textContent=r1(tip)+'cm'; $('#hStop').hidden=!full;
   const el=$('#hSay');
-  if(full){ say(el,`피스톤이 약 ${r1(SMAX/10)}cm 나오자 상판이 다 열렸어요. <b>더 안 들어가면 멈춰요!</b><small>세게 밀면 튜브가 빠져요</small>`,'good'); $('#hCore').hidden=false; }
+  if(full){ say(el,'절반보다 조금 더 열렸어요. <b>여기서 멈춰요!</b> 더 밀면 상판이 뒤로 넘어가요.'+`<small>피스톤 약 ${r1(SMAX/10)}cm · 상판 끝 약 ${r1(tip)}cm</small>`,'bad'); $('#hCore').hidden=false; }
   else if(s<.5) say(el,'<b>주황 손잡이</b>를 아래로 끌어 손 주사기를 밀어 봐요.<small>아래 막대를 움직여도 돼요</small>');
   else say(el,`피스톤이 <b>${r1(s/10)}cm</b> 나오는 동안 상판 끝은 <b>${r1(tip)}cm</b> 움직였어요.<small>받침 주사기는 회전축 가까이(약 6cm)를 밀어요</small>`,'good');
 }
@@ -507,11 +509,11 @@ set3(V0);
 
 /* ---------- ④ OX (교재 14쪽) ---------- */
 const OX=[
-  ['끝을 막은 주사기 속 공기를 누르면, 공기의 부피가 줄어든다.',true,'공기는 알갱이 사이가 넓어서, 누르면 알갱이 사이가 좁아지며 부피가 줄어요.'],
+  ['끝을 막은 주사기 속 공기를 누르면, 공기의 부피가 줄어든다.',true,'공기는 알갱이 사이가 넓어 눌리면 부피가 줄어요.'],
   ['물은 세게 누르면 부피가 절반으로 줄어든다.',false,'거의 줄지 않아요.'],
-  ['공기를 넣은 주사기 두 개를 튜브로 이어도, 한쪽을 밀면 반대쪽이 움직인다.',true,'늦게, 덜 움직여요.'],
   ['튜브가 구부러져 있으면 물이 힘을 전하지 못한다.',false,'구부러져도 전해요.'],
   ['튜브 속에 공기 방울이 있으면 상판이 늦게 올라간다.',true,'방울이 먼저 눌려 줄어들어서, 상판이 늦게, 덜 올라가요.'],
+  ['공기만 넣은 두 주사기도 한쪽을 밀면 반대쪽 피스톤이 움직인다.',true,'늦게, 덜 움직여요.'],
 ];
 let qi=0, score=0;
 $('#qt').textContent=OX.length;
@@ -537,9 +539,9 @@ showQ();
 
 /* ---------- 확인 (콘솔) ---------- */
 console.assert(solve1('air',false,9)[1]===0&&r1(solve1('air',false,5)[1])===4&&solve1('water',false,5)[1]===5,'B가 나온 양');
-console.assert(solve1('air',true,0)[0]===5&&solve1('water',true,0)[0]===9.8,'B를 잡았을 때 A');
-console.assert(r1(VMIN3)===1.5&&r1(SMAX/10)===4.3&&r1(tipCm(OPEN))===35.2,'내 다리 숫자',VMIN3,tipCm(OPEN));
-console.assert(vmin2(0)===VMIN3&&r1(vmin2(1))===.9&&vmin2(3)===0&&tipCm(openOf(state2(0,3).s))<30,'공기 방울');
+console.assert(solve1('air',true,0)[0]===5&&solve1('water',true,0)[0]===9.8,'B 피스톤을 눌렀을 때 A');
+console.assert(OPEN===60&&r1(VMIN3)===1.7&&r1(SMAX/10)===4.2&&r1(tipCm(OPEN))===29.3,'내 다리 숫자',VMIN3,tipCm(OPEN));
+console.assert(vmin2(0)===VMIN3&&r1(vmin2(1))===.7&&vmin2(3)===0&&tipCm(openOf(state2(0,3).s))<25,'공기 방울');
 
 /* ---------- 시작 (주소 끝 #tab1~#tab4 로 처음 탭 고르기) ---------- */
 const hashTab=location.hash.match(/^#tab([1-4])$/);
